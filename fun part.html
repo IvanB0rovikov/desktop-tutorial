@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Fun Part</title>
+</head>
+<body>
+
+<div class="gallery">
+  <h3>Pictures</h3>
+  <img title="Binjiling" src="img/beijing.jpg" alt="beijing" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="Bonita" src="img/Bonita.jpg" alt="Bonita" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="Cat blup" src="img/cat blup.jpg" alt="cat blup" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+  <img title="Catboy" src="img/cat Dimi.jpg" alt="cat Dimi" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="Fih" src="img/Fih.jpg" alt="Fih" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="Hacker" src="img/hacker.png" alt="hacker" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+  <img title="Jabnet" src="img/Japneet pie.jpg" alt="Japneet pie" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="Papi Roni" src="img/papa Roni.jpg" alt="papa Roni" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="Black Cody" src="img/cody uraume.jpg" alt="Black Cody" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+  <img title="Feet lover" src="img/feet lover.jpg" alt="Feet lover" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="Side eye" src="img/side eye.jpg" alt="Side eye" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="Mr Beast" src="img/mr beast.jpg" alt="Mr beast" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+  <img title="Bold gay" src="img/bold gay.jpg" alt="Bold gay" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="Beer Kink" src="img/beer king.jpg" alt="Beer King" width="300px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+
+  <img title="God Bless" src="img/god bless.jpg" alt="God Bless" width="500px" height="300px"
+       draggable="true" ondragstart="drag(event)">
+</div>
+
+<div class="fields">
+  <h3>Field</h3>
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 1</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 2</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 3</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 4</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 5</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 6</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 7</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 8</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 9</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 10</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 11</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 12</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 13</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 14</div>
+
+  <div class="drop-zone" ondragover="allowDrop(event)"
+       ondrop="drop(event)">Place 15</div>
+</div>
+
+<script>
+  function drag(event) {
+    event.dataTransfer.setData(
+      "image",
+      event.target.src
+    );
+  }
+
+  function allowDrop(event) {
+    event.preventDefault();
+  }
+
+  function drop(event) {
+    event.preventDefault();
+
+    const imageSrc = event.dataTransfer.getData("image");
+
+    const img = document.createElement("img");
+    img.src = imageSrc;
+
+    event.currentTarget.innerHTML = "";
+    event.currentTarget.appendChild(img);
+  }
+</script>
+<style>
+  body {
+    font-family: Arial;
+    display: flex;
+    gap: 40px;
+    padding: 30px;
+  }
+
+  .gallery, .fields {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .gallery img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    cursor: grab;
+    border-radius: 8px;
+  }
+
+  .drop-zone {
+    width: 200px;
+    height: 200px;
+    border: 2px dashed #999;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+  }
+
+  .drop-zone img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+</style>
+<h1>Arrange all the images at the top according to their rating.</h1>
+<p>Picture Source <a href="picture source.html">Picture Source</a></p>
+</body>
+</html>

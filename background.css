@@ -1,0 +1,14 @@
+h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: underline;
+}
+
+p {
+    font-size: large;
+}
+
+body {
+    font-size: large;
+}

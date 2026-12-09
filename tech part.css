@@ -1,0 +1,49 @@
+body {
+    animation: invert;
+    animation-timeline: scroll();
+}
+
+@keyframes invert {
+    from {
+        background-color: aqua;
+        color: black;
+    }
+    to {
+        background-color: red;
+        color: black;
+    }
+}
+
+h1 {
+    text-decoration: underline;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+}
+
+#uganda {
+    display: block;
+    margin: auto;
+}
+
+#file {
+    display: block;
+    margin: auto;
+}
+
+img {
+    display: block;
+    margin: auto;
+}
+
+p {
+    font-size: large;
+}
+
+h2 {
+    text-decoration: underline;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
